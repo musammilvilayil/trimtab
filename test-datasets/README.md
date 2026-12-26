@@ -1,6 +1,6 @@
 # Test datasets
 
-60 files with real, public data: 5 for each of the 12 cases that TrimTab treats differently. They haven't been tried in the app yet.
+60 files with real, public data: 5 for each of the 12 cases that TrimTab treats differently. Only [kidney-disease-india.csv](04-empty-cells/kidney-disease-india.csv) and its [new rows](12-new-rows/kidney-disease-india-new-rows.csv) have been tried in the app from start to end.
 
 To use one, sign in, drop the file on the start page, choose the column to predict from the lists below, and start the search.
 
@@ -23,7 +23,7 @@ The app allows 10 answers at most.
 | File | What it is about | Rows × columns | Column to predict | Source |
 |---|---|---|---|---|
 | [spine.csv](02-three-to-ten-answers/spine.csv) | Shape of the lower spine: healthy or one of two illnesses | 310 × 7 | `class`: Spondylolisthesis (150), Normal (100), Hernia (60) | [UCI 212](https://doi.org/10.24432/C5K89B) |
-| [maternal-health.csv](02-three-to-ten-answers/maternal-health.csv) | Pregnant women in Bangladesh: how high is the risk? | 994 × 7 | `RiskLevel`: low risk (398), mid risk (326), high risk (270) | [UCI 863](https://doi.org/10.24432/C5DP5D) |
+| [maternal-health.csv](02-three-to-ten-answers/maternal-health.csv) | Pregnant women in Bangladesh: how high is the risk? 842 of the rows occur more than once, so its scores look better than they are | 994 × 7 | `RiskLevel`: low risk (398), mid risk (326), high risk (270) | [UCI 863](https://doi.org/10.24432/C5DP5D) |
 | [vehicles.csv](02-three-to-ten-answers/vehicles.csv) | Outlines of four vehicles, seen by a camera | 845 × 19 | `class`: saab (217), bus (217), opel (212), van (199) | [UCI 149](https://doi.org/10.24432/C5HG6N) |
 | [beans.csv](02-three-to-ten-answers/beans.csv) | Seven kinds of dry bean from Turkey, measured on photos | 13,611 × 17 | `Class`: 7 answers | [UCI 602](https://doi.org/10.24432/C50S4B) |
 | [handwritten-digits.csv](02-three-to-ten-answers/handwritten-digits.csv) | The digits 0 to 9, written with a pen on a tablet | 10,992 × 17 | `Class`: 10 answers | [UCI 81](https://doi.org/10.24432/C5MG6K) |
@@ -138,7 +138,7 @@ Each has another problem. The app should say what is wrong.
 
 ## 12. New rows to predict
 
-For the page **Predictions**, **New file**, after a search with the table each file belongs to. The 20 rows aren't in that table. The last column holds the right answer: the app doesn't use it, so you can compare.
+For the page **Predictions**, **New file**, after a search with the table each file belongs to. The 20 rows were taken out of that table. Because some sources repeat rows, 17 of the 20 for maternal-health, 1 for thyroid-cancer-return and 1 for online-shoppers still have an identical twin in it. The last column holds the right answer: the app doesn't use it, so you can compare.
 
 | File | Belongs to | Rows | Right answer |
 |---|---|---|---|

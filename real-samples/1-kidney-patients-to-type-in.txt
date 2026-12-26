@@ -1,0 +1,34 @@
+REAL PATIENTS TO TYPE IN
+
+For the table 1-kidney-disease-india.csv, after its search has finished.
+In the app: Predictions, then "Type in a row", then "Predict and explain".
+
+These four are rows 1, 3, 14 and 17 of 1-kidney-disease-india-new-rows.csv. TabPFN never learned
+from them. The form asks for these 12 values, because they are the ones left after the cut.
+
+
+                        Patient A   Patient B   Patient C   Patient D
+
+specific gravity        1.01        1.005       1.025       1.02
+albumin                 3           0           0           0
+red blood cells         normal      normal      normal      normal
+blood glucose random    157         70          119         99
+blood urea              90          32          17          46
+serum creatinine        4.1         0.9         1.2         1.2
+sodium                  130         125         135         142
+hemoglobin              5.6         10          15.4        17.7
+packed cell volume      16          29          42          46
+red blood cell count    2.6         3.5         6.2         5.5
+hypertension            yes         yes         no          no
+diabetes mellitus       yes         yes         no          no
+
+Real diagnosis          ckd         ckd         notckd      notckd
+The app should say      ckd         ckd         notckd      notckd
+
+ckd = chronic kidney disease, notckd = no chronic kidney disease
+
+
+A SHORTER TRY: CHANGE ONLY TWO VALUES
+
+1. Leave the values the form starts with, and click "Predict and explain": notckd, about 95% sure.
+2. Set specific gravity to 1.01 and hemoglobin to 9, and click it again: ckd, about 99% sure.

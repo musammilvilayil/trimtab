@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+.env
+docs/*meeting prep.pdf
+docs/*every-screen-explained.pdf

@@ -1,0 +1,8 @@
+/* Familjen Grotesk, SIL Open Font License. Keep OFL.txt with this file. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./familjen-grotesk.woff2") format("woff2");
+}

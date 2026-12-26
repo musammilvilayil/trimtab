@@ -1,0 +1,365 @@
+/* The app looks like a printed table that someone has marked up:
+   an orange highlighter for what counts, a blue pen for what is crossed out and for everything you can click. */
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #14182b;
+  --soft: #565c70;
+  --line: #dde0ea;
+  --edge: #868da3;
+  --wash: #f3f4f9;
+  --marker: #ffb556;
+  --marker-pale: #fff0db;
+  --pen: #2447d8;
+  --pen-deep: #1834a6;
+  --other: #c5cadb;
+  --low: #96a0c2;
+  --high: #14182b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.5 "Familjen Grotesk", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 1.3rem + 2.7vw, 3.4rem);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+dl {
+  padding: 0;
+  list-style: none;
+}
+
+small {
+  font-size: 0.9375rem;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+input:not([type="radio"], [type="checkbox"]),
+select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--edge);
+  border-radius: 6px;
+  background-color: var(--paper);
+}
+
+input:is([type="radio"], [type="checkbox"]) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--pen);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+summary {
+  width: fit-content;
+  padding: 6px 0;
+  cursor: pointer;
+  color: var(--pen);
+  font-weight: 500;
+}
+
+/* Pen and marker */
+
+mark,
+s,
+b.for {
+  color: inherit;
+  text-decoration: none;
+}
+
+mark,
+b.for {
+  padding: 0.02em 0.18em 0.05em;
+  background: url("./marks/marker-1.svg") left / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  mix-blend-mode: multiply;
+}
+
+h1 mark {
+  margin-inline: -0.1em;
+  animation: go-over 0.55s cubic-bezier(0.3, 0, 0.3, 1) backwards;
+}
+
+s {
+  position: relative;
+  color: var(--soft);
+}
+
+s::after {
+  position: absolute;
+  inset: 0 -0.2em;
+  background: url("./marks/strike.svg") center / 100% 100% no-repeat;
+  content: "";
+}
+
+@keyframes go-over {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes cross-out {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* The right answer, written next to a crossed out one. */
+.pen {
+  color: var(--pen);
+}
+
+s:has(+ .hidden) {
+  margin-right: 0.35em;
+}
+
+/* Small parts */
+
+.soft {
+  color: var(--soft);
+}
+
+.lead {
+  max-width: 66ch;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 9;
+  padding: 10px 14px;
+  background: var(--paper);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.18em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon.cross {
+  color: var(--pen);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 9px 22px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  background: var(--pen);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--pen-deep);
+}
+
+.button:disabled {
+  opacity: 0.6;
+}
+
+.button.quiet {
+  border-color: var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.button.quiet:hover:not(:disabled) {
+  background: var(--wash);
+}
+
+.button.danger {
+  background: #b3261e;
+}
+
+.button.small {
+  min-height: 40px;
+  padding: 5px 14px;
+  font-size: 1rem;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--soft);
+}
+
+.icon-button:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  text-align: left;
+}
+
+.link {
+  min-height: 44px;
+  color: var(--pen);
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A choice between a few things: the chosen one is underlined with the pen. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+
+.choices > * {
+  min-width: 1.6em;
+  padding: 7px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.choices > :is(a, button):hover {
+  color: var(--ink);
+}
+
+.choices > :is(.active, [aria-pressed="true"], [aria-selected="true"]) {
+  background: url("./marks/underline.svg") bottom / 100% 11px no-repeat;
+  color: var(--ink);
+}
+
+.choices > [aria-disabled] {
+  opacity: 0.6;
+}
+
+.problem,
+.note {
+  padding: 10px 14px;
+  border-left: 4px solid var(--marker);
+  background: var(--marker-pale);
+  font-size: 1rem;
+}
+
+.problem {
+  border-color: #b3261e;
+  background: #fdeceb;
+  color: #7d1a14;
+}
